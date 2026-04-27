@@ -6,7 +6,9 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.TypedQuery;
 import modelo.Pelicula;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PeliculaDAO {
     private EntityManagerFactory emf;
@@ -68,5 +70,20 @@ public class PeliculaDAO {
         Double media = query.getSingleResult();
         em.close();
         return media;
+    }
+
+    public Map<String, Long> peliculas() {
+        EntityManager em = emf.createEntityManager();
+        TypedQuery<Object[]> query = em.createQuery("select p.genero, count(p) " +
+                "from Pelicula p group by p.genero", Object[].class);
+        List<Object[]> resultados = query.getResultList();
+        Map<String, Long> mapa = new HashMap<>();
+        for (Object[] fila : resultados) {
+            String genero = (String) fila[0];
+            long cuenta = (long) fila[1];
+            mapa.put(genero, cuenta);
+        }
+        em.close();
+        return mapa;
     }
 }
