@@ -34,5 +34,8 @@ public class PeliculaDAO {
 
     public Pelicula obtenerPelicula(int id) {
         EntityManager em = emf.createEntityManager();
+        Pelicula p = em.find(Pelicula.class, id);
+        em.close();
+        return p;
     }
 }
