@@ -61,4 +61,12 @@ public class PeliculaDAO {
         em.close();
         return peliculas;
     }
+
+    public double mediaDuracion() {
+        EntityManager em = emf.createEntityManager();
+        TypedQuery<Double> query = em.createQuery("select avg(p.duracion) from Pelicula p", Double.class);
+        Double media = query.getSingleResult();
+        em.close();
+        return media;
+    }
 }
