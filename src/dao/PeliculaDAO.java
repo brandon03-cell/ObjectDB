@@ -38,4 +38,8 @@ public class PeliculaDAO {
         em.close();
         return p;
     }
+
+    public void borrarPelicula(int id) {
+
+    }
 }
