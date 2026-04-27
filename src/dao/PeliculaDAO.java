@@ -1,5 +1,6 @@
 package dao;
 
+import jakarta.persistence.Embeddable;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import modelo.Pelicula;
@@ -40,6 +41,11 @@ public class PeliculaDAO {
     }
 
     public void borrarPelicula(int id) {
-
+        EntityManager em = emf.createEntityManager();
+        em.getTransaction().begin();
+        Pelicula p = em.find(Pelicula.class, id);
+        if (p != null) {
+            em.remove(p);
+        }
     }
 }
