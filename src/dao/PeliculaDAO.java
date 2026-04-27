@@ -1,0 +1,34 @@
+package dao;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import modelo.Pelicula;
+
+public class PeliculaDAO {
+    private EntityManagerFactory emf;
+
+    public PeliculaDAO(EntityManagerFactory emf) {
+        this.emf = emf;
+    }
+
+    public void insetarPelicula(Pelicula p) {
+        EntityManager em = emf.createEntityManager();
+        em.getTransaction().begin();
+        em.persist(p);
+        em.getTransaction().commit();
+        em.close();
+    }
+
+    public void actualizarPelicula(int id, Pelicula actualizada) {
+        EntityManager em = emf.createEntityManager();
+        em.getTransaction().begin();
+        Pelicula p = em.find(Pelicula.class, id);
+        if (p != null) {
+            p.setTitulo(actualizada.getTitulo());
+            p.setDuracion(actualizada.getDuracion());
+            p.setGenero(actualizada.getGenero());
+        }
+        em.getTransaction().commit();
+        em.close();
+    }
+}
