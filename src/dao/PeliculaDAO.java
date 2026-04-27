@@ -3,7 +3,10 @@ package dao;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.TypedQuery;
 import modelo.Pelicula;
+
+import java.util.List;
 
 public class PeliculaDAO {
     private EntityManagerFactory emf;
@@ -49,5 +52,13 @@ public class PeliculaDAO {
         }
         em.getTransaction().commit();
         em.close();
+    }
+
+    public List<Pelicula> obtenerPeliculas() {
+        EntityManager em = emf.createEntityManager();
+        TypedQuery<Pelicula> query = em.createQuery("select p from Pelicula p", Pelicula.class);
+        List<Pelicula> peliculas = query.getResultList();
+        em.close();
+        return peliculas;
     }
 }
