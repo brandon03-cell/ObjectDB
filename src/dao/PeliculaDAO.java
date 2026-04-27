@@ -31,4 +31,8 @@ public class PeliculaDAO {
         em.getTransaction().commit();
         em.close();
     }
+
+    public Pelicula obtenerPelicula(int id) {
+        EntityManager em = emf.createEntityManager();
+    }
 }
