@@ -47,5 +47,7 @@ public class PeliculaDAO {
         if (p != null) {
             em.remove(p);
         }
+        em.getTransaction().commit();
+        em.close();
     }
 }
