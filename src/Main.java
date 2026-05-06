@@ -7,7 +7,7 @@ public class Main {
     public static void main(String[] args) {
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("midb.odb");
         PeliculaDAO dao = new PeliculaDAO(emf);
-        System.out.println(dao.mediaDuracion());
+        System.out.println(dao.peliculas());
         emf.close();
     }
 }

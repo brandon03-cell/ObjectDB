@@ -86,4 +86,15 @@ public class PeliculaDAO {
         em.close();
         return mapa;
     }
+
+    public List<Pelicula> obtenerPeliculasDeGenero(String genero) {
+        EntityManager em = emf.createEntityManager();
+        TypedQuery<Pelicula> query = em.createQuery("select p from Pelicula p where " +
+                "p.genero = :genero", Pelicula.class);
+        query.setParameter("genero", genero);
+        List<Pelicula> peliculas = query.getResultList();
+        em.close();
+        return peliculas;
+    }
+
 }
